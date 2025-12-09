@@ -1,0 +1,89 @@
+.products-page {
+  min-height: 100vh;
+  padding: 20px 24px 60px; // more top padding to clear navbar
+  width: 100%;
+  background-color: #1b0f0c;
+  background: radial-gradient(
+    circle at top,
+    #064e3b 0%,
+    #022c22 45%,
+    #020617 100%
+  );
+  color: #fff7ed;
+}
+
+.products-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.products-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    color: #bbf7d0; // mint green
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #a7f3d0; // soft green
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+}
+
+/* Grid */
+/* Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+/* Image-only Card */
+.product-card.image-only {
+  padding: 0;
+  box-shadow: 0 18px 40px rgba(3, 7, 18, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card.image-only:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 1);
+}
+
+/* LARGE IMAGE */
+.product-image-large {
+  width: 100%;
+  height: auto; /* ✅ no cropping on any screen */
+  display: block;
+  object-fit: contain; /* safe, but height:auto already keeps full image */
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Button section */
+.image-card-footer {
+  padding: 12px 14px 16px;
+  background: linear-gradient(to top, #020617, transparent);
+}
+
+/* Responsive image height */
+// @media (max-width: 768px) {
+//   .product-image-large {
+//     height: 280px;
+//   }
+// }
+
+// @media (max-width: 480px) {
+//   .product-image-large {
+//     height: 240px;
+//   }
+// }

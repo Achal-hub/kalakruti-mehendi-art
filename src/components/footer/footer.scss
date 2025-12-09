@@ -1,0 +1,133 @@
+/* src/components/footer/footer.scss */
+
+.mk-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  background: radial-gradient(circle at top, #022c22 0%, #020617 55%, #020617);
+  padding: 24px 16px 18px;
+  color: #e5e7eb;
+}
+
+.mk-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Left side text */
+.mk-footer-brand {
+  max-width: 360px;
+  //   flex: 1 1 240px;
+}
+
+.mk-footer-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bbf7d0; // mint green
+  margin-bottom: 8px;
+}
+
+.mk-footer-text {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+  line-height: 1.5;
+}
+
+/* Contact cards */
+.mk-footer-contacts {
+  flex: 2 1 320px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mk-contact-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease, background 0.15s ease;
+}
+
+.mk-contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.9);
+  border-color: rgba(74, 222, 128, 0.9);
+  background: radial-gradient(circle at top left, #064e3b 0, #020617 60%);
+}
+
+.mk-contact-icon {
+  font-size: 1.25rem;
+}
+
+.mk-contact-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mk-contact-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #a7f3d0;
+}
+
+.mk-contact-value {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+/* Bottom strip */
+.mk-footer-bottom {
+  max-width: 1200px;
+  margin: 14px auto 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+  font-size: 0.78rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mk-footer-inner {
+    flex-direction: column;
+  }
+
+  .mk-footer-contacts {
+    grid-template-columns: 1fr;
+  }
+}
+.mk-contact-icon {
+  font-size: 1.3rem !important;
+}
+
+.mk-contact-icon.whatsapp {
+  color: #25d366;
+}
+
+.mk-contact-icon.instagram {
+  color: #e1306c;
+}
+
+.mk-contact-icon.email {
+  color: #facc15;
+}
+
+.mk-contact-icon.phone {
+  color: #60a5fa;
+}

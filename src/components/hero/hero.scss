@@ -1,0 +1,237 @@
+@import "../../app.scss";
+
+.hero {
+  height: calc(100vh - 100px);
+  min-height: 500px;
+  overflow: hidden;
+
+  // 🔥 Mehendi themed background (different but matching)
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #1b0f0c;
+  background-image: radial-gradient(
+      circle at top left,
+      rgba(248, 189, 98, 0.25) 0,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(148, 64, 22, 0.7) 0,
+      #1b0f0c 60%
+    );
+
+  // subtle pattern like other sections
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/mehendi1.png"); // small repeating pattern
+    background-repeat: repeat;
+    background-size: 260px 260px;
+    opacity: 0.1;
+    mix-blend-mode: soft-light;
+    z-index: -2;
+  }
+
+  // big decorative mehendi PNG behind the hero (put mehendi-art-hero.png in /public)
+  &::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -20px;
+    width: 420px;
+    height: 420px;
+    background-image: url("/mehendi1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: -1;
+
+    @include tablet {
+      right: -20px;
+      width: 320px;
+      height: 320px;
+    }
+
+    @include mobile {
+      right: -40px;
+      bottom: -40px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.28;
+    }
+  }
+
+  @include mobile {
+    height: auto;
+    padding: 40px 16px 60px;
+  }
+
+  .wrapper {
+    max-width: 1366px;
+    width: 100%;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+
+    @include mobile {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 24px;
+    }
+
+    .textContainer {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+
+      @include mobile {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      h2 {
+        font-size: 26px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #fbbf77; // warm gold instead of rebeccapurple
+
+        @include mobile {
+          font-size: 16px;
+          letter-spacing: 0.25em;
+        }
+      }
+
+      // main title
+      .heroTitle {
+        font-size: 48px;
+        line-height: 1.15;
+        font-weight: 700;
+        color: #fffbeb;
+        text-shadow: 0 0 26px rgba(0, 0, 0, 0.7);
+
+        @include tablet {
+          font-size: 38px;
+        }
+
+        @include mobile {
+          font-size: 24px;
+          line-height: 1.25;
+        }
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        @include mobile {
+          justify-content: center;
+        }
+
+        button {
+          padding: 14px 24px;
+          border-radius: 9999px;
+          font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+          transition: transform 0.15s ease, box-shadow 0.15s ease,
+            filter 0.15s ease;
+        }
+
+        .primaryBtn {
+          border: none;
+          background: linear-gradient(to right, #ea580c, #f97316);
+          color: #1b0f0c;
+          box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+            filter: brightness(1.05);
+          }
+        }
+
+        .secondaryBtn {
+          border: 1px solid rgba(248, 181, 83, 0.8);
+          background-color: transparent;
+          color: #fed7aa;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+
+          &:hover {
+            transform: translateY(-2px);
+            background-color: rgba(248, 181, 83, 0.1);
+          }
+        }
+      }
+
+      .scrollIcon {
+        width: 40px;
+        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.7));
+
+        @include mobile {
+          width: 32px;
+          margin-top: 8px;
+        }
+      }
+    }
+
+    .imageContainer {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      @include mobile {
+        width: 80%;
+      }
+
+      img {
+        width: 100%;
+        max-width: 320px; // ✅ reduced from 420 → 320 (main fix)
+        height: auto;
+        object-fit: cover;
+
+        border-radius: 18px; // ✅ slightly tighter corners
+        border: 1.5px solid rgba(248, 205, 151, 0.45); // ✅ less thick border
+
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85); // ✅ less aggressive shadow
+
+        background: radial-gradient(
+          circle at top,
+          rgba(248, 189, 98, 0.18) 0,
+          transparent 55%
+        );
+      }
+    }
+  }
+
+  .slidingTextContainer {
+    position: absolute;
+    font-size: 50vh;
+    bottom: -120px;
+    white-space: nowrap;
+    color: #ffffff08;
+    width: 100%;
+    font-weight: bold;
+    pointer-events: none;
+
+    @include mobile {
+      font-size: 18vh;
+      bottom: -40px;
+      opacity: 0.35;
+    }
+  }
+}
