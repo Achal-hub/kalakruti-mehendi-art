@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Achievements from "./components/achievements/Achievements";
 import Contact from "./components/contact/Contact";
-import Gallery from "./components/gallery/gallery";
+import Gallery from "./components/gallery/Gallery";
 import Hero from "./components/hero/Hero";
 import Navbar from "./components/navbar/Navbar";
 import Parallax from "./components/parallax/Parallax";
