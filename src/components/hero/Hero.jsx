@@ -47,9 +47,28 @@ const Hero = () => {
 
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
+
+  const writeVariants = {
+    hidden: {
+      clipPath: "inset(0 100% 0 0)",
+      opacity: 1,
+    },
+    visible: {
+      clipPath: "inset(0 0% 0 0)",
+      transition: {
+        duration: 1.2,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
     <div className="hero">
       <div className="wrapper">
+        {/* IMAGE SIDE */}
+        <div className="imageContainer">
+          <img src="/author.png" alt="Mehendi artist" />
+        </div>
         {/* TEXT SIDE */}
         <motion.div
           className="textContainer"
@@ -57,44 +76,36 @@ const Hero = () => {
           initial="initial"
           animate="animate"
         >
-          <motion.h2 className="font-bold" variants={textVariants}>
-            KALAKRUTI MEHENDI ART
-          </motion.h2>
+          <motion.p className="introText" variants={textVariants}>
+            <strong>I’m Mansi Mehta</strong>, founder of{" "}
+            <strong>Kalakruti Mehendi Art</strong> — an award-winning and
+            world-record recognized mehendi artist.
+          </motion.p>
 
-          <motion.span
-            variants={textVariants}
-            className="heroTitle font-bold text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
-          >
-            Offline & Online Mehendi Courses <br />
-            Learn from experts and master the art.
-          </motion.span>
+          <motion.p className="bodyText" variants={textVariants}>
+            Invited as a <strong>Chief Guest & Judge</strong> at multiple
+            mehendi competitions, leading a skilled professional team with{" "}
+            <strong>4+ years of experience</strong>.
+          </motion.p>
 
-          <motion.div variants={textVariants} className="buttons z-50">
-            <motion.button
-              className="primaryBtn"
-              variants={textVariants}
-              onClick={handleEnrollClick}
-            >
-              Enroll Now
-            </motion.button>
-            <motion.button className="secondaryBtn" variants={textVariants}>
-              Contact Us
-            </motion.button>
-          </motion.div>
+          <motion.p className="bodyText highlightLine" variants={textVariants}>
+            Transforming mehendi into art, we offer complete mehendi solutions
+            under one roof — serving across India.
+          </motion.p>
 
-          <motion.img
-            variants={textVariants}
-            animate="scrollButton"
-            src="/scroll.png"
-            alt="Scroll indicator"
-            className="scrollIcon"
-          />
+          <motion.ul className="bulletList" variants={textVariants}>
+            <motion.li variants={textVariants}>
+              Mehendi Bookings – Bridal, party & all special occasions
+            </motion.li>
+            <motion.li variants={textVariants}>
+              Mehendi Classes – Offline & online training from basics to bridal
+            </motion.li>
+            <motion.li variants={textVariants}>
+              Professional Mehendi Products – High-quality materials for artists
+              across India
+            </motion.li>
+          </motion.ul>
         </motion.div>
-
-        {/* IMAGE SIDE */}
-        <div className="imageContainer">
-          <img src="/author.png" alt="Mehendi artist" />
-        </div>
       </div>
 
       <motion.div

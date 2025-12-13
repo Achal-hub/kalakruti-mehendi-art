@@ -4,15 +4,18 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Achievements from "./components/achievements/Achievements";
 import Gallery from "./components/gallery/Gallery";
 import Hero from "./components/hero/Hero";
+import BridalMehendi from "./components/hero/BridalMehendi";
 import Navbar from "./components/navbar/Navbar";
-import Parallax from "./components/parallax/Parallax";
+import ArtGallery from "./components/gallery/ArtGallery";
 import Portfolio from "./components/portfolio/Portfolio";
 import Services from "./components/services/Services";
 import Support from "./components/support/Support";
 import Products from "./components/products/Products";
+import HomeProducts from "./components/products/HomeProducts";
 
 import { motion } from "framer-motion";
 import Footer from "./components/footer/Footer";
+import JudgeGallery from "./components/gallery/JudgeGallery";
 
 const App = () => {
   const handleEnrollClick = () => {
@@ -36,21 +39,25 @@ const App = () => {
               <section id="Homepage" className="min-h-[87vh]!">
                 <Hero />
               </section>
+              <BridalMehendi />
 
-              <section id="Services">
+              {/* <section id="Services">
                 <Parallax type="services" />
-              </section>
+              </section> */}
 
               <section>
                 <Services />
               </section>
+              <HomeProducts />
 
-              <section id="Portfolio">
-                <Parallax type="portfolio" />
-              </section>
+              {/* <section id="Portfolio">
+                <Parallax  />
+              </section> */}
+              {/* <ArtGallery /> */}
 
               <Portfolio />
               <Achievements />
+              {/* <JudgeGallery /> */}
               <Gallery />
               <Support />
             </>

@@ -1,6 +1,13 @@
 // src/components/products/Products.jsx
 import "./products.scss";
-import { Card, CardActions, CardMedia, Button } from "@mui/material";
+import {
+  Card,
+  CardActions,
+  CardMedia,
+  CardContent,
+  Button,
+  Typography,
+} from "@mui/material";
 
 const PRODUCTS = [
   {
@@ -8,60 +15,94 @@ const PRODUCTS = [
     name: "Stocking Socks (Ankle Length)",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275612/mehendi/07_lt8omy.png",
+    description:
+      "Comfortable ankle-length stocking socks for practice sessions.",
+    price: "₹50/- Per Pair",
   },
   {
     id: 2,
-    name: "Professional Bridal Mehendi Oil",
+    name: "Professional Bridal Mehendi Oil (500ml)",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275611/mehendi/11_e9pxmm.png",
+    description: "Premium oil for smoother cone flow and richer stains.",
+    price: "₹750/-",
   },
   {
     id: 3,
     name: "Crystal Clear Cellotape",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275611/mehendi/06_ifq0s1.png",
+    description: "High-quality cellotape for clean and secure wrapping.",
+    price: "₹50/- Per Piece",
   },
   {
     id: 4,
     name: "Portable Tape Dispenser",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275611/mehendi/03_exmind.png",
+    description: "Compact dispenser for fast, one-handed taping.",
+    desc2: "Get 3 Pair Stocking Socks Free",
+    price: "₹250/- Per Piece",
   },
   {
     id: 5,
     name: "Transparent Cellophane Sheet",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/05_frlqsj.png",
+    description: "Durable sheets for protecting finished designs.",
+    desc2: "Get 3 Pair Stocking Socks Free",
+
+    price: "₹150/- Per Packet",
   },
   {
     id: 6,
     name: "Hand Support Pillow",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/02_kvi6i0.png",
+    description: "Soft ergonomic pillow for steady hand support.",
+    desc2: "Get 1 Acrylic Hand Free",
+
+    price: "₹400/- Per Piece",
   },
   {
     id: 7,
     name: "Silicon Spatula (Big Size)",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/04_elbgwg.png",
+    description: "Flexible spatula for mixing and scraping paste cleanly.",
+    desc2: "Get 3 Pair Stocking Socks Free",
+
+    price: "₹130/- Per Piece",
   },
   {
     id: 8,
-    name: "Bridal Mehendi Powder",
+    name: "Bridal Mehendi Powder (500gm)",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/10_brwx77.png",
+    description: "Finest bridal-grade henna powder for deep, lasting color.",
+    desc2: "Get 2 Pair Stocking Socks Free",
+
+    price: "₹180/-",
   },
   {
     id: 9,
     name: "Piping Bag",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/08_xhf4ja.png",
+    description: "Strong piping bags for precision work and consistency.",
+    desc2: "Get 3 Pair Stocking Socks Free",
+
+    price: "₹120/- Per Packet",
   },
   {
     id: 10,
     name: "Acrylic Hand (Elbow Length)",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765275610/mehendi/09_idtebf.png",
+    description: "Practice acrylic hand for training long-arm designs.",
+    desc2: "Get 3 Pair Stocking Socks Free",
+
+    price: "₹150/- Per Piece",
   },
 ];
 
@@ -95,46 +136,52 @@ const Products = () => {
                 elevation={10}
                 sx={{
                   borderRadius: 3,
-                  background: "#020617",
-                  border: "1px solid rgba(34,197,94,0.45)",
+                  background: "transparent",
+                  border: "none",
                   overflow: "hidden",
                 }}
               >
-                {/* FULL IMAGE */}
-                <CardMedia
-                  component="img"
-                  image={item.image}
-                  alt={item.name}
-                  className="product-image-large"
-                />
+                {/* TOP: HERO IMAGE */}
+                <div className="image-wrap">
+                  <CardMedia
+                    component="img"
+                    image={item.image}
+                    alt={item.name}
+                    className="product-image-large"
+                  />
+                </div>
 
-                {/* BUTTON ONLY */}
-                <CardActions className="image-card-footer">
-                  <Button
-                    variant="contained"
-                    fullWidth
-                    onClick={() => handleOrder(item.name)}
-                    sx={{
-                      textTransform: "uppercase",
-                      letterSpacing: "0.12em",
-                      fontWeight: 700,
-                      fontSize: "0.75rem",
-                      borderRadius: 999,
-                      paddingY: 1,
-                      boxShadow: "0 10px 26px rgba(0,0,0,0.9)",
-                      background:
-                        "linear-gradient(to right, #166534, #22c55e, #a3e635)",
-                      color: "#022c22",
-                      "&:hover": {
-                        background:
-                          "linear-gradient(to right, #14532d, #16a34a, #84cc16)",
-                        boxShadow: "0 14px 32px rgba(0,0,0,0.95)",
-                      },
-                    }}
-                  >
-                    Place Order
-                  </Button>
-                </CardActions>
+                {/* BOTTOM: INFO BOX */}
+                <CardContent className="productContent">
+                  <Typography  className="cardTitle">
+                    {item.name}
+                  </Typography>
+
+                  <Typography className="cardDesc">
+                    {item.description}
+                  </Typography>
+                  <Typography className="text-lg text-green-400">
+                    {item.desc2}
+                  </Typography>
+
+                  <Typography className="cardPrice">{item.price}</Typography>
+                  <div className="priceWrapper">
+                    <CardActions className="image-card-footer-actions">
+                      <Button
+                        variant="contained"
+                        onClick={() => handleOrder(item.name)}
+                        className="placeOrderBtn"
+                      >
+                        Place Order
+                      </Button>
+                    </CardActions>
+                  </div>
+                  <div className="flex justify-center">
+                    <Typography className="text-lg text-orange-400">
+                      Shipping Charge Extra
+                    </Typography>
+                  </div>
+                </CardContent>
               </Card>
             ))}
           </div>

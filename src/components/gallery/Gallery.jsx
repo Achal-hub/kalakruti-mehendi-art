@@ -197,7 +197,7 @@ const Gallery = () => {
             mb: { xs: 3, md: 4 },
           }}
         >
-          <Typography
+          {/* <Typography
             variant="overline"
             sx={{
               letterSpacing: 4,
@@ -208,14 +208,14 @@ const Gallery = () => {
             }}
           >
             Mehendi Art Academy
-          </Typography>
+          </Typography> */}
           <Typography
             variant="h4"
             sx={{
               fontWeight: 700,
               mt: 1,
               mb: 1,
-              color: "#fde2bf",
+              color: "#fbbf77;",
             }}
           >
             Leaders Who Encouraged Us

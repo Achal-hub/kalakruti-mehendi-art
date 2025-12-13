@@ -51,7 +51,7 @@ const Achievements = () => {
         </header>
 
         {/* TWO-COLUMN CONTENT */}
-        <div className="achievementsGrid">
+        <div className="achievementsGrid !p-2">
           {/* LEFT SIDE — MENTOR INFO */}
           <div className="mentorSection">
             <img
@@ -115,6 +115,74 @@ const Achievements = () => {
                 ></span>
               ))}
             </div>
+          </div>
+        </div>
+        <div className="sectionDivider"></div>
+
+        {/* AWARDS SECTION */}
+        <div className="awardsSection !p-2">
+          <h2 className="awardsTitle">Awards & Recognition</h2>
+
+          <p className="awardsSubtitle">
+            Honoring the milestones and recognitions received for excellence in
+            Mehendi artistry and mentorship.
+          </p>
+
+          <div className="awardsGrid">
+            {[
+              {
+                title: "Genius Indian Achiever Award",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765655173/awards/WhatsApp_Image_2025-12-13_at_12.08.49_AM_1_qhs3up.jpg",
+              },
+              {
+                title: "World Records India",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765655173/awards/WhatsApp_Image_2025-12-13_at_12.08.49_AM_wzylv0.jpg",
+              },
+              {
+                title: "Carnival Magazine",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.52_AM_o53itg.jpg",
+              },
+              {
+                title: "Women Excellence Award",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.52_AM_2_sxwr0v.jpg",
+              },
+              {
+                title: "Women Excellence Award",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_od7rsx.jpg",
+              },
+              {
+                title: "Award of Excellence",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.54_AM_wlfntf.jpg",
+              },
+              {
+                title: "Carnival Magazine",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.52_AM_1_g6xaba.jpg",
+              },
+              // {
+              //   title: "Award of Excellence",
+              //   image:
+              //     "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653890/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_2_mumbf1.jpg",
+              // },
+              {
+                title: "Award of Excellence",
+                image:
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653890/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_1_x4wp3o.jpg",
+              },
+            ].map((award, i) => (
+              <div className="awardCard" key={i}>
+                <div className="awardImageWrapper">
+                  <img src={award.image} alt={award.title} />
+                </div>
+                <p className="awardName">{award.title}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,7 +1,14 @@
+/* ---------------------------
+   src/components/products/products.scss
+   Full, final stylesheet — drop in place
+   --------------------------- */
+
 .products-page {
   min-height: 100vh;
-  padding: 20px 24px 60px; // more top padding to clear navbar
+  padding: 20px 24px 60px;
   width: 100%;
+
+  /* Your provided theme (kept) */
   background-color: #1b0f0c;
   background: radial-gradient(
     circle at top,
@@ -10,6 +17,8 @@
     #020617 100%
   );
   color: #fff7ed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .products-inner {
@@ -23,67 +32,280 @@
   margin-bottom: 40px;
 
   h1 {
-    color: #bbf7d0; // mint green
+    color: #bbf7d0;
     font-size: 2.4rem;
     font-weight: 700;
     letter-spacing: 0.05em;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    line-height: 1.05;
   }
 
   p {
-    color: #a7f3d0; // soft green
-    max-width: 600px;
+    color: #a7f3d0;
+    max-width: 760px;
     margin: 0 auto;
     font-size: 0.98rem;
     line-height: 1.6;
+    opacity: 0.95;
   }
 }
 
-/* Grid */
 /* Grid */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 28px;
+  align-items: stretch;
 }
 
-/* Image-only Card */
+/* CARD (outer) */
 .product-card.image-only {
   padding: 0;
   box-shadow: 0 18px 40px rgba(3, 7, 18, 0.9);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
+/* Hover */
 .product-card.image-only:hover {
   transform: translateY(-6px);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 1);
 }
 
-/* LARGE IMAGE */
-.product-image-large {
+/* -------------------------------------------------------- */
+/* IMAGE FIX — force fill, cover area, remove gaps/padding  */
+/* -------------------------------------------------------- */
+
+/* Image wrapper: fixed visual height for consistent cards */
+/* ---------- REPLACE IMAGE RULES WITH THIS (no cropping — full image visible) ---------- */
+
+/* Wrapper: fixed visual area, centers image, allows contain scaling */
+.image-wrap {
   width: 100%;
-  height: auto; /* ✅ no cropping on any screen */
+  height: 215px; /* keep consistent hero height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optional decorative blurred backdrop to hide gaps (useful for images with transparency) */
+.image-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.3));
+  filter: blur(14px) saturate(110%);
+  transform: scale(1.03);
+  opacity: 0.32;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Actual image — CONTAIN so full image is visible. Centered and capped to wrapper */
+.product-image-large,
+.product-card .MuiCardMedia-root {
+  position: relative;
+  z-index: 1;
   display: block;
-  object-fit: contain; /* safe, but height:auto already keeps full image */
-  border-radius: 12px;
-  padding: 12px;
+  width: auto; /* allow intrinsic width */
+  height: auto; /* allow intrinsic height */
+  max-width: 94%; /* leave slight breathing room */
+  max-height: 90%; /* keep within wrapper height */
+  object-fit: contain; /* <-- show whole image, no crop */
+  object-position: center;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: transparent;
 }
 
-/* Button section */
-.image-card-footer {
-  padding: 12px 14px 16px;
-  background: linear-gradient(to top, #020617, transparent);
+/* If an image is much narrower/taller, center it and prevent overflow */
+.image-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
 }
 
-/* Responsive image height */
-// @media (max-width: 768px) {
-//   .product-image-large {
-//     height: 280px;
-//   }
-// }
+/* Mobile height adjustments */
+@media (max-width: 1024px) {
+  .image-wrap {
+    height: 280px;
+  }
+}
+@media (max-width: 768px) {
+  .image-wrap {
+    height: 220px;
+  }
+}
+@media (max-width: 420px) {
+  .image-wrap {
+    height: 180px;
+  }
+}
 
-// @media (max-width: 480px) {
-//   .product-image-large {
-//     height: 240px;
-//   }
-// }
+/* ensure the backdrop sits behind the image (if you add it in DOM) */
+.image-wrap > .image-backdrop {
+  z-index: 0;
+}
+.image-wrap > img,
+.image-wrap > .product-image-large {
+  z-index: 1;
+}
+
+/* -------------------------------------------------------- */
+/* BOTTOM INFO SECTION (keeps theme, text sizing, spacing) */
+/* -------------------------------------------------------- */
+
+.productContent {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 7, 6, 0.95),
+    rgba(28, 12, 9, 0.98)
+  );
+  padding: 18px 18px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* TEXT */
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fbbf77;
+  margin-bottom: 8px;
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  color: #e8d6b5;
+  margin-bottom: 8px;
+  line-height: 1.45;
+  max-height: 3.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Optional secondary small line (promo) */
+.cardPromo {
+  color: #7ef59b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* PRICE + BUTTON layout */
+.priceWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* price left, button right */
+  gap: 12px;
+  // margin-top: auto;
+}
+
+.cardPrice {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffbe8b;
+}
+
+/* BUTTON */
+.placeOrderBtn {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 10px 18px;
+  min-width: 140px;
+  background: linear-gradient(to right, #166534, #22c55e, #a3e635);
+  color: #022c22 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: none;
+}
+
+.placeOrderBtn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(to right, #14532d, #16a34a, #84cc16);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.95);
+}
+
+/* small footer note */
+.products-note {
+  text-align: center;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+}
+
+/* ensure MUI Paper/Card doesn't flash white */
+.product-card.image-only,
+.product-card.image-only .MuiCardContent-root,
+.product-card.image-only .MuiCardMedia-root,
+.MuiPaper-root {
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* -------------------------------------------------------- */
+/* THUMBNAIL / IMAGE QUALITY HELPERS (optional)            */
+/* If your images have lots of empty transparencies, add a */
+/* subtle blurred backdrop to make them feel intentional.   */
+/* -------------------------------------------------------- */
+
+.image-backdrop {
+  position: absolute;
+  inset: 0;
+  filter: blur(18px) saturate(120%);
+  transform: scale(1.06);
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* place actual image above backdrop */
+.image-wrap > .product-image-large {
+  z-index: 1;
+}
+
+/* -------------------------------------------------------- */
+/* RESPONSIVE: stack single column on small screens         */
+/* -------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card.image-only {
+    min-height: auto;
+  }
+
+  .productContent {
+    padding: 14px;
+  }
+
+  .cardDesc {
+    max-height: 4.5em;
+  }
+
+  .placeOrderBtn {
+    width: 100%;
+    min-width: 0;
+    margin-top: 10px;
+  }
+}
