@@ -382,7 +382,7 @@
   width: 100%;
   max-width: 900px;
   height: 1px;
-  margin: 70px auto 60px;
+  margin: 10px auto 10px;
   background: linear-gradient(
     to right,
     transparent,
@@ -391,6 +391,6 @@
   );
 
   @include mobile {
-    margin: 50px auto 40px;
+    // margin: 50px auto 40px;
   }
 }

@@ -27,61 +27,59 @@ const Services = () => {
       className="services"
       variants={variants}
       initial="initial"
-      animate="animate" // ✅ don't depend on useInView
-      ref={ref}
+      animate="animate"
     >
-      <motion.div className="textContainer" variants={variants}>
-        <p>
-          We focus on helping you master Mehendi <br /> step by step and turn
-          creativity into a real skill
-        </p>
-        <hr />
-      </motion.div>
-
+      {/* INTRO */}
       <motion.div className="titleContainer" variants={variants}>
         <div className="title">
-          <img src="/tutorial.avif" alt="Mehendi tutorial" />
-          <h1>
-            <motion.b whileHover={{ color: "#f97316" }}>Learn</motion.b> From
-            Experts
-          </h1>
-        </div>
-        <div className="title">
-          <h1>
-            <motion.b whileHover={{ color: "#f97316" }}>and </motion.b>
-            Become Master.
-          </h1>
-          <button className="servicesMainButton">OUR SERVICES</button>
+          <div>
+            <h1>
+              Learn Mehendi with <br />
+              <motion.b whileHover={{ color: "#f97316" }}>
+                Kalakruti Mehendi Art
+              </motion.b>
+            </h1>
+            <p style={{ maxWidth: "520px", marginTop: "16px", opacity: 0.85 }}>
+              Whether you are a complete beginner or an artist looking to
+              upgrade your skills, this Basic to Bridal Mehendi course is
+              designed to turn your passion into confidence and professionalism.
+            </p>
+          </div>
+
+          <img src="/tutorial.avif" alt="Mehendi Class" />
         </div>
       </motion.div>
 
+      {/* WHY LEARN */}
       <motion.div className="listContainer" variants={variants}>
-        <motion.div className="serviceCard" whileHover={{ scale: 1.03, y: -4 }}>
-          <h2 className="serviceCardTitle">Online Classes</h2>
-          <p className="serviceCardText">
-            Learn Mehendi from home with live interactive sessions, recorded
-            lessons, and step-by-step pattern guidance from professional
-            artists.
-          </p>
-          <button className="serviceCardButton">Explore</button>
+        <motion.div className="serviceCard">
+          <h2 className="serviceCardTitle">Why Learn With Me?</h2>
+          <ul className="serviceList">
+            <li>Award-Winning Artist & World Record Holder</li>
+            <li>4+ Years of Professional Experience</li>
+            <li>Trained 2500+ Students Across India & Abroad</li>
+            <li>Easy, Friendly & Practical Teaching Style</li>
+          </ul>
         </motion.div>
 
+        {/* OFFLINE */}
         <motion.div className="serviceCard" whileHover={{ scale: 1.03, y: -4 }}>
           <h2 className="serviceCardTitle">Offline Classes</h2>
           <p className="serviceCardText">
-            Get hands-on training in a classroom environment with real practice,
-            personal correction, and direct expert supervision.
+            Learn personally with easy techniques, individual correction,
+            improvement guidance, and direct expert supervision.
           </p>
-          <button className="serviceCardButton">Explore</button>
+          <button className="serviceCardButton">Join Offline</button>
         </motion.div>
 
+        {/* ONLINE */}
         <motion.div className="serviceCard" whileHover={{ scale: 1.03, y: -4 }}>
-          <h2 className="serviceCardTitle">Mentorship Program</h2>
+          <h2 className="serviceCardTitle">Online Classes (Worldwide)</h2>
           <p className="serviceCardText">
-            One-to-one mentorship to refine your skills, build a professional
-            portfolio, and learn how to grow as a Mehendi artist.
+            Live interactive sessions with step-by-step guidance, class
+            recordings, and access from anywhere in the world.
           </p>
-          <button className="serviceCardButton">Explore</button>
+          <button className="serviceCardButton">Join Online</button>
         </motion.div>
       </motion.div>
     </motion.div>

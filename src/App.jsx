@@ -48,7 +48,7 @@ const App = () => {
               <section>
                 <Services />
               </section>
-              <HomeProducts />
+              {/* <HomeProducts /> */}
 
               {/* <section id="Portfolio">
                 <Parallax  />
@@ -57,7 +57,7 @@ const App = () => {
 
               <Portfolio />
               <Achievements />
-              {/* <JudgeGallery /> */}
+              <JudgeGallery />
               <Gallery />
               <Support />
             </>

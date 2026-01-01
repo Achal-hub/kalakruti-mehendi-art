@@ -1,45 +1,46 @@
+import { useNavigate } from "react-router-dom";
 import "./portfolio.scss";
 import { motion } from "framer-motion";
 
 const topics = [
   {
     id: 1,
-    title: "Foundations of Mehendi Art",
-    level: "Beginner Friendly",
+    title: "Core Mehendi Foundations",
+    level: "Beginner Level",
     points: [
-      "Cone holding, pressure control and clean line practice",
-      "Basic shapes, motifs and finger practice drills",
-      "Understanding cone consistency and hand posture",
+      "Basics of lines, shapes & strokes",
+      "Perfect cone holding and pressure control",
+      "Practice techniques to upgrade yourself",
     ],
   },
   {
     id: 2,
-    title: "Design Styles & Patterns",
-    level: "Core Skills",
+    title: "Bridal Design & Figure Detailing",
+    level: "Advanced",
     points: [
-      "Arabic, Indo-Arabic and traditional Indian patterns",
-      "Floral, leaf, paisley and mandala compositions",
-      "How to fill gaps and balance a complete design",
+      "Bridal detailing with clean finishing",
+      "Perfect proportions of figures",
+      "How to draw figures from reference pictures",
     ],
   },
   {
     id: 3,
-    title: "Bridal & Advanced Layouts",
-    level: "Advanced Practice",
+    title: "Paste & Cone Making",
+    level: "Professional Skill",
     points: [
-      "Full hand, backhand and feet layouts step by step",
-      "Creating symmetry on both hands with guidelines",
-      "Time management while doing heavy bridal designs",
+      "Perfect paste making for dark stains",
+      "Cone making for smooth and continuous flow",
+      "Preparing cones for long bridal sessions",
     ],
   },
   {
     id: 4,
-    title: "Professional & Client Skills",
-    level: "For Future Artists",
+    title: "Client Handling & Career Growth",
+    level: "Professional Training",
     points: [
-      "Handling clients, posture and hygiene basics",
-      "Taking photos and building a simple portfolio",
-      "Pricing basics and how to take bookings confidently",
+      "How to take client bookings confidently",
+      "Handling bridal sessions professionally",
+      "Product guidance for working artists",
     ],
   },
 ];
@@ -54,21 +55,21 @@ const cardVariants = {
 };
 
 const Portfolio = () => {
+  const navigate = useNavigate();
   return (
     <section id="what-you-will-learn" className="learnSection">
       <div className="learnWrapper">
-        {/* Heading */}
+        {/* HEADER */}
         <header className="learnHeader">
           <p className="learnTag">COURSE CURRICULUM</p>
           <h1 className="learnTitle">What You Will Learn</h1>
           <p className="learnSubtitle">
-            From your very first cone to professional bridal designs – this
-            course takes you step by step so you don&apos;t feel lost at any
-            level.
+            From your first cone to professional bridal mastery — structured
+            training designed to build confidence, skill, and perfection.
           </p>
         </header>
 
-        {/* Cards */}
+        {/* CURRICULUM GRID */}
         <div className="learnGrid">
           {topics.map((topic, index) => (
             <motion.article
@@ -82,14 +83,14 @@ const Portfolio = () => {
             >
               <div className="learnCardHeader">
                 <h2 className="learnCardTitle">{topic.title}</h2>
-                <span className="learnLevelBadge">{topic.level}</span>
+                {/* <span className="learnLevelBadge">{topic.level}</span> */}
               </div>
 
               <ul className="learnList">
                 {topic.points.map((point, i) => (
                   <li key={i} className="learnListItem">
                     <span className="learnBullet" />
-                    <span className="text-[15px]">{point}</span>
+                    <span>{point}</span>
                   </li>
                 ))}
               </ul>
@@ -97,10 +98,87 @@ const Portfolio = () => {
           ))}
         </div>
 
-        {/* Footer line */}
+        {/* PRODUCTS – SPECIAL CARDS */}
+        <div className="learnProductsHighlight">
+          <h2 className="learnSectionTitle">Professional Products Available</h2>
+          <div className="sectionDivider"></div>
+
+          {/* PRODUCT HIGHLIGHT STRIPS */}
+          <div className="productStripWrapper">
+            <div className="productStrip">
+              <p>High Quality Mehendi Powder</p>
+            </div>
+
+            <div className="productStrip">
+              <p>Professional Mehendi Oil</p>
+            </div>
+
+            <div className="productStrip">
+              <p>Cellophane Sheets & Gloves</p>
+            </div>
+
+            <div className="productStrip">
+              <p>Piping Bags & Spatula</p>
+            </div>
+
+            <div className="productStrip">
+              <p>Acrylic Practice Hand & Accessories</p>
+            </div>
+            <div className="productStrip">
+              <p>Tape Dispenser</p>
+            </div>
+          </div>
+          <div className="productsFooter">
+            <p className="productsNote">
+              And many more products with exciting offers — trusted by artists
+              across India.
+            </p>
+
+            <button
+              className="viewProductsBtn"
+              onClick={() => navigate("/products")}
+            >
+              View Products
+            </button>
+          </div>
+        </div>
+
+        {/* STUDENT LOVE */}
+        <div className="learnReviews">
+          <h2 className="learnSectionTitle">Student Love</h2>
+          <div className="sectionDivider"></div>
+
+          <div className="reviewsGrid">
+            <div className="reviewCard">
+              <p>
+                “Before joining this course, my designs were not confident. Now
+                I easily take bridal bookings and clients love my work.”
+              </p>
+              <span className="reviewName">— Riya Patel</span>
+            </div>
+
+            <div className="reviewCard">
+              <p>
+                “The paste making and cone techniques completely changed my
+                results. Very practical and easy to follow.”
+              </p>
+              <span className="reviewName">— Neha Sharma</span>
+            </div>
+
+            <div className="reviewCard">
+              <p>
+                “Every concept is explained patiently. This course really helped
+                me grow professionally.”
+              </p>
+              <span className="reviewName">— Ayesha Khan</span>
+            </div>
+          </div>
+        </div>
+
+        {/* FOOTER */}
         <p className="learnFooter">
-          No drawing background needed. You just need a cone, practice, and the
-          right guidance.
+          Master Mehendi with expert guidance, practice & professional
+          perfection.
         </p>
       </div>
     </section>

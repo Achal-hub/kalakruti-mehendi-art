@@ -153,9 +153,7 @@ const Products = () => {
 
                 {/* BOTTOM: INFO BOX */}
                 <CardContent className="productContent">
-                  <Typography  className="cardTitle">
-                    {item.name}
-                  </Typography>
+                  <Typography className="cardTitle">{item.name}</Typography>
 
                   <Typography className="cardDesc">
                     {item.description}

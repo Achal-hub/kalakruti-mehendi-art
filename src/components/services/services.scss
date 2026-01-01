@@ -269,5 +269,18 @@
         }
       }
     }
+    .serviceList {
+      padding-left: 18px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      li {
+        font-size: 14px;
+        color: rgba(255, 243, 224, 0.9);
+        list-style: disc;
+      }
+    }
   }
 }
