@@ -39,14 +39,14 @@ const Services = () => {
                 Kalakruti Mehendi Art
               </motion.b>
             </h1>
-            <p style={{ maxWidth: "520px", marginTop: "16px", opacity: 0.85 }}>
+            <p style={{ maxWidth: "520px", marginTop: "5px", opacity: 0.85 }}>
               Whether you are a complete beginner or an artist looking to
               upgrade your skills, this Basic to Bridal Mehendi course is
               designed to turn your passion into confidence and professionalism.
             </p>
           </div>
 
-          <img src="/tutorial.avif" alt="Mehendi Class" />
+          <img src="/des1.avif" alt="Mehendi Class" />
         </div>
       </motion.div>
 

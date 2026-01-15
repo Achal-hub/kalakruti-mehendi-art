@@ -7,7 +7,9 @@
   width: 100%;
 
   // Dark, neutral top bar so logo & hero stand out
-  background: radial-gradient(circle at top, #050816 0, #02010a 55%);
+  // background: radial-gradient(circle at top, #050816 0, #02010a 55%);
+  background: gray;
+
   color: #f9fafb;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
   border-bottom: 1px solid rgba(248, 205, 151, 0.35);

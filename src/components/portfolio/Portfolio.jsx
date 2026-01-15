@@ -114,7 +114,7 @@ const Portfolio = () => {
             </div>
 
             <div className="productStrip">
-              <p>Cellophane Sheets & Gloves</p>
+              <p>Cellophane Sheets</p>
             </div>
 
             <div className="productStrip">
@@ -122,7 +122,7 @@ const Portfolio = () => {
             </div>
 
             <div className="productStrip">
-              <p>Acrylic Practice Hand & Accessories</p>
+              <p>Acrylic Practice Hand</p>
             </div>
             <div className="productStrip">
               <p>Tape Dispenser</p>

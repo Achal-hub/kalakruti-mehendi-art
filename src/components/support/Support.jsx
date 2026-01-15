@@ -18,7 +18,7 @@ const cardVariants = {
 
 const Support = () => {
   const [studentCount, setStudentCount] = useState(0);
-  const target = 2000;
+  const target = 2500;
 
   useEffect(() => {
     let frame = 0;
@@ -65,7 +65,7 @@ const Support = () => {
         <div className="supportGrid">
           {/* EXPERIENCE CARD */}
           <motion.article className="experienceCard" variants={cardVariants}>
-            <div className="experienceBadge">10+ Years of Experience</div>
+            <div className="experienceBadge">5+ Years of Experience</div>
             <h2 className="experienceTitle">Experience You Can Trust</h2>
             <p className="experienceText">
               Our Mehendi classes are built on years of real client work, bridal
@@ -100,7 +100,7 @@ const Support = () => {
 
             <p className="communityText">
               From school students to working professionals and homemakers, more
-              than 2000 learners have trusted us to begin or grow their Mehendi
+              than 2500 learners have trusted us to begin or grow their Mehendi
               journey. Many of them now take paid bridal bookings, festive
               orders, and run their own Mehendi pages.
             </p>
@@ -111,7 +111,7 @@ const Support = () => {
                 <span className="statLabel">Doubt Support</span>
               </div>
               <div className="statItem">
-                <span className="statNumber">50+</span>
+                <span className="statNumber">1500+</span>
                 <span className="statLabel">Bridal Projects Guided</span>
               </div>
               <div className="statItem">

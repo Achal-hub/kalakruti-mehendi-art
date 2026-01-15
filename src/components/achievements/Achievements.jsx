@@ -5,15 +5,15 @@ const carouselImages = [
   "/ach1.jpeg",
   "/ach2.jpeg",
   "/ach3.jpeg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203234/Untitled-24_copyjj_avndfk.jpg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203232/Untitled-24_copy_kxqot0.jpg",
+  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768297601/Untitled-24_copyjj_avndfk.jpg",
+  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768298589/Untitled-24_copy_kxqot0-removebg-preview_d8qo5a.png",
   "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203229/HARS9425_copy_rjzqrv.jpg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203228/Untitled-24_copygggg_hbfauh.jpg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203221/Untitled-24_copyll_zafhrz.jpg",
+  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768298587/Untitled-24_copyll_zafhrz-removebg-preview_onkedq.png",
+  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768298446/Untitled-24_copygggg_hbfauh-removebg-preview_wjejtz.png",
   "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203219/HARS9446_copy_gpmyx0.jpg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203214/HARS9452_copy_mvfhk0.jpg",
-  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203210/HARS9453_copy_uguz47.jpg",
+"https://res.cloudinary.com/dqxcpljzj/image/upload/v1768298586/HARS9452_copy_mvfhk0-removebg-preview_geshfz.png",
   "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765203209/HARS9455_copy_ndirzp.jpg",
+  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768299655/HARS9453_copy_uguz47-removebg-preview_kmwdvs.png"
 ];
 
 const Achievements = () => {
@@ -71,13 +71,13 @@ const Achievements = () => {
 
             <ul className="mentorStats">
               <li>
-                <b>10+ Years</b> Experience
+                <b>5+ Years</b> Experience
               </li>
               <li>
-                <b>200+</b> Students Trained
+                <b>2500+</b> Students Trained
               </li>
               <li>
-                <b>500+</b> Bridal Designs
+                <b>1500+</b> Bridal Designs
               </li>
             </ul>
           </div>
@@ -153,7 +153,7 @@ const Achievements = () => {
               {
                 title: "Women Excellence Award",
                 image:
-                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653889/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_od7rsx.jpg",
+                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768247770/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_od7rsx.jpg",
               },
               {
                 title: "Award of Excellence",
@@ -170,11 +170,11 @@ const Achievements = () => {
               //   image:
               //     "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653890/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_2_mumbf1.jpg",
               // },
-              {
-                title: "Award of Excellence",
-                image:
-                  "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653890/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_1_x4wp3o.jpg",
-              },
+              // {
+              //   title: "Award of Excellence",
+              //   image:
+              //     "https://res.cloudinary.com/dqxcpljzj/image/upload/v1765653890/awards/WhatsApp_Image_2025-12-13_at_12.08.53_AM_1_x4wp3o.jpg",
+              // },
             ].map((award, i) => (
               <div className="awardCard" key={i}>
                 <div className="awardImageWrapper">
