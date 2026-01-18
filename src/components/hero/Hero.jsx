@@ -85,7 +85,7 @@ const Hero = () => {
           <motion.p className="bodyText" variants={textVariants}>
             Invited as a <strong>Chief Guest & Judge</strong> at multiple
             mehendi competitions, leading a skilled professional team with{" "}
-            <strong>4+ years of experience</strong>.
+            <strong>5+ years of experience</strong>.
           </motion.p>
 
           <motion.p className="bodyText highlightLine" variants={textVariants}>

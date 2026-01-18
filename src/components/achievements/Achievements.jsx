@@ -64,8 +64,8 @@ const Achievements = () => {
             <p className="mentorRole">Founder & Lead Mentor</p>
 
             <p className="mentorDesc">
-              With over 10+ years of experience in professional bridal and
-              traditional Mehendi, our mentor has trained more than 200+
+              With over 5+ years of experience in professional bridal and
+              traditional Mehendi, our mentor has trained more than 2500+
               students and helped many start their own career.
             </p>
 

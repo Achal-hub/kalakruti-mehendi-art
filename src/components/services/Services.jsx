@@ -20,7 +20,13 @@ const variants = {
 };
 
 const Services = () => {
-  const ref = useRef();
+  const handleBookNow = () => {
+    const phoneNumber = "919638151818";
+    const message = encodeURIComponent(
+      "Hello, I want to join mehendi classes. Please share details."
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+  };
 
   return (
     <motion.div
@@ -46,7 +52,10 @@ const Services = () => {
             </p>
           </div>
 
-          <img src="/des1.avif" alt="Mehendi Class" />
+          <div className="imageFrame">
+  <img src="/des1.avif" alt="Mehendi Class" />
+</div>
+
         </div>
       </motion.div>
 
@@ -56,7 +65,7 @@ const Services = () => {
           <h2 className="serviceCardTitle">Why Learn With Me?</h2>
           <ul className="serviceList">
             <li>Award-Winning Artist & World Record Holder</li>
-            <li>4+ Years of Professional Experience</li>
+            <li>5+ Years of Professional Experience</li>
             <li>Trained 2500+ Students Across India & Abroad</li>
             <li>Easy, Friendly & Practical Teaching Style</li>
           </ul>
@@ -69,7 +78,7 @@ const Services = () => {
             Learn personally with easy techniques, individual correction,
             improvement guidance, and direct expert supervision.
           </p>
-          <button className="serviceCardButton">Join Offline</button>
+          <button onClick={handleBookNow} className="serviceCardButton">Join Offline</button>
         </motion.div>
 
         {/* ONLINE */}
@@ -79,7 +88,7 @@ const Services = () => {
             Live interactive sessions with step-by-step guidance, class
             recordings, and access from anywhere in the world.
           </p>
-          <button className="serviceCardButton">Join Online</button>
+          <button onClick={handleBookNow} className="serviceCardButton">Join Online</button>
         </motion.div>
       </motion.div>
     </motion.div>

@@ -43,7 +43,7 @@ const BridalMehendi = () => {
             <p>Celebrate your big day with mehendi that tells your story.</p>
 
             <p>
-              At <strong>KMA</strong>, we specialize in bridal mehendi, portrait
+              At <strong>Kalakruti Mehendi Art</strong>, we specialize in bridal mehendi, portrait
               mehendi, and theme-based customized designs that make every bride
               feel unique and special.
             </p>

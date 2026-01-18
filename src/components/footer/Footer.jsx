@@ -1,4 +1,3 @@
-// src/components/footer/Footer.jsx
 import "./footer.scss";
 
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -12,8 +11,8 @@ const Footer = () => {
     "Hello, I want to know more about your Mehendi services."
   )}`;
   const instagramLink =
-    "https://www.instagram.com/invites/contact/?igsh=1f8lc648i4jf3&utm_content=kjbpo9d"; // change this
-  const email = "kalakruti.mehendi@gmail.com";
+    "https://www.instagram.com/invites/contact/?igsh=1f8lc648i4jf3&utm_content=kjbpo9d"; 
+  const email = "kalakrutimehendiart@gmail.com";
   const phoneDisplay = "96381 51818";
   const phoneTel = "tel:+919638151818";
 

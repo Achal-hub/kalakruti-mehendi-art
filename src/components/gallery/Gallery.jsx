@@ -294,73 +294,87 @@ const Gallery = () => {
                   }}
                 >
                   <Card
-                    sx={{
-                      display: "flex",
-                      flexDirection: isSmall ? "column" : "row", // ✅ vertical on mobile
-                      height: isSmall ? "auto" : 280, // ✅ auto height on mobile
-                      borderRadius: 4,
-                      overflow: "hidden",
+  sx={{
+    height: "100%",
+    borderRadius: 4,
+    overflow: "hidden",
+    background:
+      "linear-gradient(to bottom, rgba(46, 16, 11, 0.95), rgba(24, 10, 6, 0.98))",
+    border: "1px solid rgba(248, 205, 151, 0.4)",
+    display: "flex",
+    flexDirection: "column",
+  }}
+>
+  {/* IMAGE */}
+  <Box
+    sx={{
+      height: 260,
+      width: "100%",
+      backgroundColor: "#020617",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      p: 1.5,
+    }}
+  >
+    <CardMedia
+      component="img"
+      image={person.image}
+      alt={person.name}
+      sx={{
+        height: "100%",
+        width: "100%",
+        objectFit: "contain", // DO NOT CHANGE THIS
+      }}
+    />
+  </Box>
 
-                      background:
-                        "linear-gradient(to right, rgba(46, 16, 11, 0.95), rgba(24, 10, 6, 0.98))",
-                      border: "1px solid rgba(248, 205, 151, 0.4)",
-                    }}
-                  >
-                    {/* Image on the left, wide format */}
-                    <CardMedia
-                      component="img"
-                      image={person.image}
-                      alt={person.name}
-                      sx={{
-                        width: isSmall ? "100%" : "60%", // ✅ full width on mobile
-                        height: isSmall ? 240 : "100%", // ✅ enough height for full image
-                        objectFit: "contain", // ✅ THIS is the real fix
-                        backgroundColor: "#020617", // ✅ fills empty space cleanly
-                      }}
-                    />
+  {/* CONTENT */}
+  <CardContent
+    sx={{
+      flex: 1,
+      textAlign: "center",
+      px: 2,
+      py: 2.5,
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+    }}
+  >
+    <Typography
+      sx={{
+        fontWeight: 700,
+        fontSize: 16,
+        color: "#fff7ed",
+        mb: 0.5,
+      }}
+    >
+      {person.name}
+    </Typography>
 
-                    {/* Text on the right */}
-                    <CardContent
-                      sx={{
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        p: 2,
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontWeight: 700,
-                          mb: 0.5,
-                          fontSize: 16,
-                          color: "#fff7ed",
-                        }}
-                      >
-                        {person.name}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: "#fed7aa", // soft golden
-                          fontWeight: 500,
-                          mb: 0.5,
-                        }}
-                      >
-                        {person.position}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: "rgba(255, 237, 213, 0.9)",
-                          fontSize: 16,
-                        }}
-                      >
-                        {person.ministry}
-                      </Typography>
-                    </CardContent>
-                  </Card>
+    <Typography
+      sx={{
+        fontSize: 14,
+        fontWeight: 500,
+        color: "#fed7aa",
+        mb: 0.5,
+      }}
+    >
+      {person.position}
+    </Typography>
+
+    <Typography
+      sx={{
+        fontSize: 13,
+        lineHeight: 1.4,
+        color: "rgba(255, 237, 213, 0.85)",
+      }}
+    >
+      {person.ministry}
+    </Typography>
+  </CardContent>
+</Card>
+
                 </Box>
               );
             })}
