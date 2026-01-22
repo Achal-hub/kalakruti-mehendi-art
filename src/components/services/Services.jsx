@@ -53,7 +53,7 @@ const Services = () => {
           </div>
 
           <div className="imageFrame">
-  <img src="/des1.avif" alt="Mehendi Class" />
+  <img src="https://res.cloudinary.com/dqxcpljzj/image/upload/v1769097938/mehendi/WhatsApp_Image_2026-01-22_at_7.34.45_PM_qflhr4.jpg" alt="Mehendi Class" />
 </div>
 
         </div>
