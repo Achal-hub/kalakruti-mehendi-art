@@ -8,7 +8,7 @@ const PRODUCTS = [
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244792/mehendi/08_hxqisk.png",
     description: "Weight: 500gm | Quality: Body Art | Type: 100% Natural",
     offer: "Get 2 Pair Stocking Socks Free",
-    price: "₹180/-",
+    price: "₹200/-",
   },
   {
     id: 2,
@@ -23,20 +23,27 @@ const PRODUCTS = [
     name: "Hand Support Pillow",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244729/mehendi/07_djdzay.png",
-    description:
-      "Weight: 250gm | Size: 12 × 18 inch | Thickness: 60mm",
+    description: "Weight: 250gm | Size: 12 × 18 inch | Thickness: 60mm",
     offer: "Get 1 Acrylic Hand Free",
-    price: "₹400/- Per Piece",
+    price: "₹450/- Per Piece",
+  },
+  {
+    id: 11,
+    name: "Jumbo Hand Support Pillow",
+    image:
+      "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244729/mehendi/07_djdzay.png",
+    description: "Weight: 250gm | Size: 12 × 18 inch | Thickness: 100mm",
+    offer: "Get 1 Acrylic Hand Free",
+    price: "₹700/- Per Piece",
   },
   {
     id: 4,
     name: "Transparent Cellophane Sheet",
     image:
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244519/mehendi/04_sgcxdn.png",
-    description:
-      "Weight: 200gm | Sheets: 500 | Size: 6.5 × 5 inch | Thickness: 20 micron",
+    description: "Weight: 200gm | Size: 6.5 × 5 inch | Thickness: 20 micron",
     offer: "Get 3 Pair Stocking Socks Free",
-    price: "₹150/- Per Packet",
+    price: "₹200/- Per Packet",
   },
   {
     id: 5,
@@ -45,7 +52,7 @@ const PRODUCTS = [
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244314/mehendi/02_nzfbkh.png",
     description: "Weight: 110gm | Quantity: ~100 pcs | Size: Small",
     offer: "Get 3 Pair Stocking Socks Free",
-    price: "₹120/- Per Packet",
+    price: "₹150/- Per Packet",
   },
   {
     id: 6,
@@ -62,7 +69,7 @@ const PRODUCTS = [
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244595/mehendi/05_x8mwxb.png",
     description: "Weight: 65gm | Size: 11 inch",
     offer: "Get 3 Pair Stocking Socks Free",
-    price: "₹130/- Per Piece",
+    price: "₹150/- Per Piece",
   },
   {
     id: 8,
@@ -71,7 +78,7 @@ const PRODUCTS = [
       "https://res.cloudinary.com/dqxcpljzj/image/upload/v1768244203/mehendi/01_cibxxz.png",
     description: "Weight: 100gm | Length: 17 inch | Thickness: 3mm",
     offer: "Get 3 Pair Stocking Socks Free",
-    price: "₹150/- Per Piece",
+    price: "₹200/- Per Piece",
   },
   {
     id: 9,
@@ -97,7 +104,7 @@ const Products = () => {
 
   const handleOrder = (productName) => {
     const message = encodeURIComponent(
-      `Hello, I want to place an order for "${productName}".`
+      `Hello, I want to place an order for "${productName}".`,
     );
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
@@ -107,64 +114,54 @@ const Products = () => {
       <div className="products-container">
         {/* HEADER */}
         <header className="products-header">
-  <span className="section-tag">Authentic Mehendi Store</span>
+          <span className="section-tag">Authentic Mehendi Store</span>
 
-  <h1>
-    Mehendi Artist <span>Essentials</span>
-  </h1>
+          <h1>
+            Mehendi Artist <span>Essentials</span>
+          </h1>
 
-  <p>
-    Hand-picked tools and materials trusted by professional mehendi
-    artists across India.
-  </p>
-</header>
-
+          <p>
+            Hand-picked tools and materials trusted by professional mehendi
+            artists across India.
+          </p>
+        </header>
 
         {/* GRID */}
-       <div className="products-grid">
-  {PRODUCTS.map((item) => (
-    <div key={item.id} className="product-card">
-      <div className="product-image">
-        <img src={item.image} alt={item.name} />
-      </div>
+        <div className="products-grid">
+          {PRODUCTS.map((item) => (
+            <div key={item.id} className="product-card">
+              <div className="product-image">
+                <img src={item.image} alt={item.name} />
+              </div>
 
-      <div className="product-info">
-        <h3>{item.name}</h3>
+              <div className="product-info">
+                <h3>{item.name}</h3>
 
-        {/* DESCRIPTION */}
-        <p className="product-description">
-          {item.description}
-        </p>
+                {/* DESCRIPTION */}
+                <p className="product-description">{item.description}</p>
 
-        {/* OFFER */}
-        {item.offer && (
-          <span className="product-offer">
-            {item.offer}
-          </span>
-        )}
+                {/* OFFER */}
+                {item.offer && (
+                  <span className="product-offer">{item.offer}</span>
+                )}
 
-        {/* PRICE */}
-        <div className="product-price">
-          {item.price}
+                {/* PRICE */}
+                <div className="product-price">{item.price}</div>
+
+                {/* CTA */}
+                <button
+                  className="order-btn"
+                  onClick={() => handleOrder(item.name)}
+                >
+                  Place Order
+                </button>
+
+                {/* SHIPPING */}
+                <div className="shipping-note">Shipping Charges Extra</div>
+              </div>
+            </div>
+          ))}
         </div>
-
-        {/* CTA */}
-        <button
-          className="order-btn"
-          onClick={() => handleOrder(item.name)}
-        >
-          Place Order
-        </button>
-
-        {/* SHIPPING */}
-        <div className="shipping-note">
-          Shipping Charges Extra
-        </div>
-      </div>
-    </div>
-  ))}
-</div>
-
       </div>
     </section>
   );
